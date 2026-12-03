@@ -1,0 +1,7 @@
+import {getProducts} from '../api/productApi.js';
+import{useEffect,useState}from'react';import{Link,useParams}from'react-router';import FarmSubPageLayout from'./FarmSubPageLayout.jsx';import{getFarmDailyConsumptions}from'../api/farmDailyConsumptionApi.js';
+/*
+ * 선택한 농가의 일일 소비량 목록 화면이다.
+ * 수신 위치: useParams()의 farmId를 getFarmDailyConsumptions()에 전달한다.
+ */
+export default function FarmDailyConsumptionListPage(){const{farmId}=useParams(),[rows,setRows]=useState([]),[products,setProducts]=useState([]),[error,setError]=useState('');useEffect(()=>{getProducts().then(setProducts).catch(e=>setError(e.message));getFarmDailyConsumptions(farmId).then(setRows).catch(e=>setError(e.message));},[farmId]);return <FarmSubPageLayout eyebrow="FARMS / CONSUMPTIONS" title="일일 소비량" description="농가별 일일 사료 소비량을 관리합니다." actions={<Link className="btn btn-primary" to={`/farms/${farmId}/consumptions/new`}>소비량 등록</Link>}><section className="panel list-panel overview-table">{error&&<p className="inline-alert danger">{error}</p>}<table className="table"><thead><tr><th>사료 상품</th><th>사용일</th><th>소비량</th><th>작업</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{products.find(p=>String(p.id)===String(r.productId))?.name||'상품 정보 없음'}</td><td>{r.usageDate}</td><td>{r.consumedKg} kg</td><td><Link to={`/farms/${farmId}/consumptions/${r.id}`}>상세</Link></td></tr>)}</tbody></table>{!rows.length&&!error&&<p>등록된 소비 기록이 없습니다.</p>}</section></FarmSubPageLayout>}

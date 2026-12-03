@@ -1,0 +1,21 @@
+.panel.confirmation-card {
+  box-sizing:border-box;
+  width:100%;max-width:720px;
+  margin:0 auto;padding:32px;
+  border:1px solid #dce3dc;border-radius:14px;
+  background:#fff;color:#314e50;
+  transition:background-color .18s,border-color .18s;
+}
+.panel.confirmation-card.confirmed{background:#fff4e8;border-color:#f4b266}
+.confirmation-card h2{font-size:21px;font-weight:700;line-height:1.6;margin:0 0 16px}
+.confirmation-card .confirmation-target{font-size:22px;font-weight:500;line-height:1.6;min-height:44px;overflow-wrap:anywhere}
+.confirmation-card.confirmed .confirmation-target{font-size:24px;font-weight:700;color:#a95414}
+.confirmation-card p{font-size:14px;line-height:1.7;margin:12px 0;color:#526b65}
+.confirmation-card .confirmation-check{display:flex;align-items:center;gap:12px;margin:24px 0;font-size:15px;line-height:1.6;cursor:pointer}
+.confirmation-card .confirmation-check input{width:19px;height:19px;margin:0;accent-color:#b96620;flex-shrink:0}
+.confirmation-card.confirmed .confirmation-check{font-weight:700;color:#a95414}
+.confirmation-card .confirmation-actions{display:flex;justify-content:flex-end;gap:12px;border-top:1px solid #dfdfd5;margin-top:26px;padding-top:22px}
+.confirmation-card .btn{min-height:44px;font-size:14px;padding:10px 18px}
+.confirmation-card .btn-danger:disabled{opacity:.45}
+.confirmation-dialog{width:min(720px,100%);max-height:90dvh;overflow:auto}
+@media(max-width:640px){.panel.confirmation-card{padding:22px}.confirmation-card h2{font-size:19px}.confirmation-card .confirmation-actions .btn{flex:1}}

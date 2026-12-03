@@ -1,0 +1,1 @@
+export const projectRows=rows=>rows.map(p=>({...p,livestockType:p.livestockType||p.category,feedingStage:p.feedingStage||p.stage,packageWeightKg:p.packageWeightKg??20,safetyStockKg:p.safetyStockKg??p.minStock,supplyStatus:p.supplyStatus||'AVAILABLE',supplyBlockReason:p.supplyBlockReason||'',isActive:p.isActive||(p.status==='판매 중'?'Y':'N')}));

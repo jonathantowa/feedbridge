@@ -1,0 +1,95 @@
+plugins {
+    id 'java'
+    id 'war'
+    id 'org.springframework.boot' version '4.1.1'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.feedbridge'
+version = '0.0.1-SNAPSHOT'
+description = 'api'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+repositories {
+    mavenCentral()
+}
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'com.oracle.database.jdbc:ojdbc17'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.security:spring-security-crypto'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    compileOnly 'org.projectlombok:lombok'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    annotationProcessor 'org.projectlombok:lombok'
+    providedRuntime 'org.springframework.boot:spring-boot-starter-tomcat-runtime'
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testCompileOnly 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-parameters']
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Tomcat auto-deployment maps ROOT.war to the root context.
+tasks.named('bootWar') {
+    archiveFileName = 'ROOT.war'
+}
+
+// Frontend installation/build is needed for WAR packaging, not backend development.
+def npmCommand = System.getProperty('os.name').toLowerCase().contains('windows')
+        ? ['cmd', '/c', 'npm'] : ['npm']
+
+tasks.register('installFrontend', Exec) {
+    workingDir layout.projectDirectory.dir('../frontend').asFile
+    commandLine(npmCommand + ['ci'])
+    inputs.files('../frontend/package.json', '../frontend/package-lock.json')
+    outputs.file('../frontend/node_modules/.package-lock.json')
+}
+
+tasks.register('buildFrontend', Exec) {
+    dependsOn tasks.named('installFrontend')
+    workingDir layout.projectDirectory.dir('../frontend').asFile
+    commandLine(npmCommand + ['run', 'build'])
+    inputs.dir('../frontend/src')
+    inputs.dir('../frontend/public')
+    inputs.files(
+            '../frontend/index.html',
+            '../frontend/vite.config.js',
+            '../frontend/package.json',
+            '../frontend/package-lock.json'
+    )
+    outputs.dir('src/main/resources/static/react')
+}
+
+tasks.named('processResources') {
+    mustRunAfter tasks.named('buildFrontend')
+}
+
+tasks.named('bootWar') {
+    dependsOn tasks.named('buildFrontend')
+}
+
+tasks.named('war') {
+    dependsOn tasks.named('buildFrontend')
+}

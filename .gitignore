@@ -1,0 +1,59 @@
+# ==============================
+# IntelliJ IDEA
+# ==============================
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# ==============================
+# Operating system
+# ==============================
+.DS_Store
+Thumbs.db
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# ==============================
+# Node.js / React
+# ==============================
+frontend/node_modules/
+frontend/dist/
+node_modules/
+
+# ==============================
+# Java / Spring / Gradle
+# ==============================
+backend/.gradle/
+backend/build/
+backend/target/
+backend/out/
+target/
+build/
+
+# ==============================
+# Temporary files and logs
+# ==============================
+.tmp/
+*.log
+*.tmp
+
+# ==============================
+# Environment and secret files
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Local account/test files
+# ==============================
+test-account.txt

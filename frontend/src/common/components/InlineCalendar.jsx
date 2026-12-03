@@ -1,0 +1,12 @@
+import Calendar from 'react-calendar';
+import 'react-calendar/dist/Calendar.css';
+/* 로컬 날짜를 YYYY-MM-DD로 전달한다. UTC 변환을 사용하지 않아 날짜가 하루 이동하지 않는다. */
+const dateText=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+export default function InlineCalendar({value='',onChange,withTime=false,disabled=false,label='날짜 선택',maxDate}){
+ const day=value.slice(0,10),parsed=day?new Date(`${day}T00:00:00`):null,date=parsed&&!Number.isNaN(parsed.getTime())?parsed:null;
+ const parts=(value.split('T')[1]||'00:00:00').split(':').map(x=>x.slice(0,2));
+ function select(d){onChange(withTime?`${dateText(d)}T${parts[0]||'00'}:${parts[1]||'00'}:${parts[2]||'00'}`:dateText(d))}
+ function today(){const now=new Date();const clock=[now.getHours(),now.getMinutes(),now.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');onChange(withTime?`${dateText(now)}T${clock}`:dateText(now))}
+ function time(i,v){const next=[parts[0]||'00',parts[1]||'00',parts[2]||'00'];next[i]=v;onChange(`${day||dateText(new Date())}T${next.join(':')}`)}
+ return <section className="inline-calendar-field feed-field-wide" aria-label={label}><div className="inline-calendar-heading"><h3>{label}</h3><div><button type="button" disabled={disabled} onClick={today}>오늘</button><button type="button" disabled={disabled} onClick={()=>onChange('')}>선택 해제</button></div></div><div className="inline-calendar-body"><Calendar maxDate={maxDate} locale="ko-KR" calendarType="gregory" value={date} onChange={select} tileDisabled={()=>disabled} formatDay={(_,d)=>String(d.getDate())} prevAriaLabel="이전 달" nextAriaLabel="다음 달" prev2AriaLabel="이전 연도" next2AriaLabel="다음 연도"/><div className="inline-calendar-summary"><span>선택한 날짜</span><strong aria-live="polite">{date?new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'long',day:'numeric'}).format(date):'날짜를 선택해 주세요'}</strong>{withTime&&<fieldset><legend>확인 시간</legend><div className="calendar-time">{['시','분','초'].map((unit,i)=><label key={unit}><select aria-label={unit} disabled={disabled} value={parts[i]||'00'} onChange={e=>time(i,e.target.value)}>{Array.from({length:i===0?24:60},(_,n)=>String(n).padStart(2,'0')).map(v=><option key={v}>{v}</option>)}</select><span>{unit}</span></label>)}</div></fieldset>}<p>{disabled?'기존 소비 기록의 사용일은 변경할 수 없습니다.':withTime?'실제 잔량을 확인한 날짜와 시간을 선택해 주세요.':'사료를 실제 사용한 날짜를 선택해 주세요.'}</p></div></div></section>
+}

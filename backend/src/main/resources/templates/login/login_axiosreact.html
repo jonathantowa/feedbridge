@@ -1,0 +1,24 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <!-- 브라우저 문자 인코딩 -->
+    <meta charset="UTF-8">
+    <!-- 모바일 화면 너비 설정 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 모바일 브라우저 기본 색상 -->
+    <meta name="theme-color" content="#192a33">
+    <title>로그인 | FeedBridge</title>
+    <!-- React 빌드 결과물의 파비콘 -->
+    <link rel="icon" type="image/svg+xml" th:href="@{/react/favicon.svg}">
+    <!-- React 공통 스타일 -->
+    <link rel="stylesheet" th:href="@{/react/assets/app.css}">
+    <!-- Pretendard 웹 폰트 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+</head>
+<body>
+    <!-- React 화면을 렌더링할 기준 요소 -->
+    <div id="root"></div>
+    <!-- React 빌드 결과물의 JavaScript 진입 파일 -->
+    <script type="module" th:src="@{/react/assets/index.js}"></script>
+</body>
+</html>

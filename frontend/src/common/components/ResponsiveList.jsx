@@ -1,0 +1,9 @@
+import {Link} from 'react-router';
+import Icon from './Icon.jsx';
+import FieldValue from './FieldValue.jsx';
+import EmptyState from './EmptyState.jsx';
+export default function ResponsiveList({rows,columns,base,idKey='id',sort,onSort,emptyAction,emptyTo,caption='목록',rowLink}){
+  const target=r=>rowLink?rowLink(r):`${base}/${r[idKey]}`;
+  if(!rows.length)return <EmptyState action={emptyAction} to={emptyTo}/>;
+  return <><div className="desktop-list"><table className="table entity-table"><caption className="visually-hidden">{caption}</caption><thead><tr>{columns.map((c,i)=><th key={c.key} scope="col" aria-sort={sort?.key===c.key?(sort.direction==='asc'?'ascending':'descending'):'none'}>{onSort?<button className="table-sort" onClick={()=>onSort(c.key)}>{c.label}<Icon name="ArrowUpDown" size={12}/></button>:c.label}</th>)}<th scope="col"><span className="visually-hidden">상세 보기</span></th></tr></thead><tbody>{rows.map((r,i)=><tr key={r[idKey]}>{columns.map((c,j)=><td key={c.key}>{j===0?<Link className="row-title" to={target(r)}><span className="row-icon"><Icon name={r.category?'Package':r.type&&r.region?'House':'FileText'} size={18}/></span><span><FieldValue row={r} column={c}/>{r.code&&<small>{r.code}</small>}</span></Link>:<FieldValue row={r} column={c}/>}</td>)}<td className="row-action"><Link to={target(r)} className="icon-button" aria-label={`${r.name||r.date} 상세 보기`}><Icon name="ChevronRight" size={17}/></Link></td></tr>)}</tbody></table></div><div className="mobile-list">{rows.map(r=><article key={r[idKey]} className="mobile-record"><Link to={target(r)} className="mobile-record-title"><span><span className="record-overline">{r.code||r.id}</span><strong><FieldValue row={r} column={columns[0]}/></strong></span><Icon name="ChevronRight" size={18}/></Link><dl>{columns.slice(1).map(c=><div key={c.key}><dt>{c.label}</dt><dd><FieldValue row={r} column={c}/></dd></div>)}</dl></article>)}</div></>;
+}

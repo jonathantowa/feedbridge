@@ -1,0 +1,28 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Java / Gradle
+backend/.gradle/
+backend/build/
+backend/out/
+
+# Temporary files
+.tmp/
+*.log
+
+# Local account and secret files
+test-account.txt
+.env
+.env.*
+!.env.example
