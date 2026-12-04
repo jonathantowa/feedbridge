@@ -1,59 +1,129 @@
 # ==============================
-# IntelliJ IDEA
+# 운영체제 자동 생성 파일
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# IDE 설정
 # ==============================
 .idea/
 *.iml
 *.ipr
 *.iws
+.vscode/
+.kotlin/
+out/
 
 # ==============================
-# Operating system
+# Eclipse / STS
 # ==============================
-.DS_Store
-Thumbs.db
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+bin/
 
 # ==============================
-# Python
+# NetBeans
+# ==============================
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# ==============================
+# Java / Spring Boot / Gradle
+# ==============================
+.gradle/
+build/
+target/
+backend/build/
+backend/.gradle/
+backend/target/
+backend/out/
+
+# ==============================
+# React / Node.js
+# ==============================
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==============================
+# Python 캐시 및 가상환경
 # ==============================
 __pycache__/
 *.py[cod]
-*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
 .venv/
 venv/
 env/
+*.egg-info/
 
 # ==============================
-# Node.js / React
-# ==============================
-frontend/node_modules/
-frontend/dist/
-node_modules/
-
-# ==============================
-# Java / Spring / Gradle
-# ==============================
-backend/.gradle/
-backend/build/
-backend/target/
-backend/out/
-target/
-build/
-
-# ==============================
-# Temporary files and logs
-# ==============================
-.tmp/
-*.log
-*.tmp
-
-# ==============================
-# Environment and secret files
+# 환경변수 및 비밀 설정
 # ==============================
 .env
 .env.*
 !.env.example
 
+application-local.yml
+application-local.yaml
+application-local.properties
+application-dev.yml
+application-dev.yaml
+application-dev.properties
+application-secret.yml
+application-secret.yaml
+application-secret.properties
+
+credentials.json
+aws_credentials.json
+gcp_service_account.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+
 # ==============================
-# Local account/test files
+# 개인 계정 및 테스트 파일
 # ==============================
 test-account.txt
+
+# ==============================
+# 임시 파일 및 로그
+# ==============================
+.tmp/
+*.tmp
+*.log
+logs/
+
+# ==============================
+# 로컬 DB 파일 및 덤프
+# ==============================
+*.mv.db
+*.trace.db
+*.h2.db
+*.dmp
+
+# SQL 파일과 AI 데이터·모델·분석 산출물은
+# 재현성을 위해 무시하지 않음
+
+# 개인 작업용 복구·합성 스크립트
+tools/composite_ai_menu.ps1
+tools/inspect_supplier_recovery.py
+tools/recover_supplier_1.py

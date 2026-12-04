@@ -1,5 +1,41 @@
+# ==============================
+# Node.js 의존성
+# ==============================
 node_modules/
+
+# ==============================
+# Vite / React 빌드 결과
+# ==============================
 dist/
 .vite/
-*.log
+coverage/
+
+# ==============================
+# 환경변수
+# ==============================
+.env
+.env.*
+!.env.example
+
 .env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ==============================
+# 로그 및 패키지 매니저 임시 파일
+# ==============================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ==============================
+# 운영체제 및 IDE
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
