@@ -314,15 +314,10 @@ https://github.com/user-attachments/assets/79e9e84a-7015-40a1-a419-866e287463c5
 <details>
 <summary><strong>농가·사료·공급업체 관리 시연 영상 (1분 51초)</strong></summary>
 
-https://github.com/user-attachments/assets/7b44f7fd-fcee-465f-8966-19a695b5f9b0
+https://github.com/user-attachments/assets/8e59091d-06f4-40a0-ab03-3303fdf13a28
 
 <p align="center"><em>농가, 사료 보유량·일일 소비량 및 공급업체 관리의 주요 흐름을 시연합니다.</em></p>
-<p align="center"><a href="docs/video/feedbridge-management.mp4">시연 영상 파일 보기 (MP4)</a></p>
 </details>
-
-
-https://github.com/user-attachments/assets/f9ebef8e-c533-4b5c-b578-635d663a7fe0
-
 
 <details>
 <summary><strong>농가 등록·수정·삭제 및 입력값 검증</strong></summary>
@@ -524,7 +519,6 @@ PC에서는 좌측 메뉴와 넓은 대시보드를 사용하고, 태블릿에�
 https://github.com/user-attachments/assets/5e00ebeb-f906-4c64-a431-bd5a2d704483
 
 <p align="center"><em>모바일 화면에서 메뉴와 콘텐츠 배치가 달라지는 모습을 시연합니다.</em></p>
-<p align="center"><a href="docs/video/feedbridge-responsive.mp4">시연 영상 파일 보기 (MP4)</a></p>
 
 </details>
 
@@ -557,7 +551,6 @@ https://github.com/user-attachments/assets/5e00ebeb-f906-4c64-a431-bd5a2d704483
 https://github.com/user-attachments/assets/c3d12082-b237-420c-ade0-846005fe86a6
 
 <p align="center"><em>소비량 예측 화면과 AI 공급 운영 에이전트의 업무 질의응답을 시연합니다.</em></p>
-<p align="center"><a href="docs/video/feedbridge-ai.mp4">시연 영상 파일 보기 (MP4)</a></p>
 
 </details>
 
