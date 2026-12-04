@@ -9,9 +9,11 @@
 ![Spring Data JPA](https://img.shields.io/badge/Spring_Data_JPA-ORM-6DB33F?style=flat-square)
 ![Oracle](https://img.shields.io/badge/Oracle-Database-C74634?style=flat-square)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?style=flat-square&logo=fastapi&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-GRU-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-Main%20Forecast-189FDD?style=flat-square)
+![PyTorch](https://img.shields.io/badge/PyTorch-GRU%20Experimental-EE4C2C?style=flat-square)
 ![Ollama](https://img.shields.io/badge/Ollama-Local_LLM-475569?style=flat-square)
 
 [프로젝트 개요](#1-프로젝트-개요) · [담당 업무 및 기여](#2-담당-업무-및-기여) · [시스템 아키텍처](#4-시스템-아키텍처) · [핵심 구현](#5-핵심-구현) · [트러블슈팅](#6-트러블슈팅) · [실행 화면](#7-주요-기능-및-실행-화면) · [실행 방법](#12-실행-방법)
@@ -20,10 +22,10 @@
 
 <h3 align="center">프로젝트 시연 영상 (1분 12초)</h3>
 
-<!-- VIDEO_EMBED_MAIN: feedbridge-demo.mp4 파일 첨부 후 생성된 URL을 이 주석 아래에 단독 한 줄로 삽입 -->
+https://github.com/user-attachments/assets/faa9b024-6d46-440c-8aa4-2b618e115f48
+
 
 <p align="center"><em>사업자 로그인부터 대시보드, 상품·농가 및 사료 관리, AI 소비량 예측과 정해진 업무 질문에 대한 집계 응답까지 주요 기능을 시연합니다.</em></p>
-<p align="center"><a href="docs/video/feedbridge-demo.mp4">대표 시연 영상 파일 보기 (MP4)</a></p>
 
 ## 1. 프로젝트 개요
 
@@ -241,11 +243,9 @@ React AiChatbotWidget
 <details>
 <summary><strong>인증 및 마스터 관리 시연 영상 (1분 10초)</strong></summary>
 
-<!-- VIDEO_EMBED_MASTER: feedbridge-master.mp4 파일 첨부 후 생성된 URL을 이 주석 아래에 단독 한 줄로 삽입 -->
+https://github.com/user-attachments/assets/79e9e84a-7015-40a1-a419-866e287463c5
 
 <p align="center"><em>마스터 로그인과 사업자·소속 계정 관리 흐름을 시연합니다.</em></p>
-<p align="center"><a href="docs/video/feedbridge-master.mp4">시연 영상 파일 보기 (MP4)</a></p>
-
 </details>
 
 <details>
@@ -277,8 +277,6 @@ React AiChatbotWidget
   <img src="docs/img/auth/master-business-insert-validation.png" alt="사업자 등록 입력값 검증" width="960">
 </p>
 <p align="center"><em>사업자 등록 입력값 검증</em></p>
-
-
 </details>
 
 
@@ -316,12 +314,15 @@ React AiChatbotWidget
 <details>
 <summary><strong>농가·사료·공급업체 관리 시연 영상 (1분 51초)</strong></summary>
 
-<!-- VIDEO_EMBED_MANAGEMENT: feedbridge-management.mp4 파일 첨부 후 생성된 URL을 이 주석 아래에 단독 한 줄로 삽입 -->
+https://github.com/user-attachments/assets/7b44f7fd-fcee-465f-8966-19a695b5f9b0
 
 <p align="center"><em>농가, 사료 보유량·일일 소비량 및 공급업체 관리의 주요 흐름을 시연합니다.</em></p>
 <p align="center"><a href="docs/video/feedbridge-management.mp4">시연 영상 파일 보기 (MP4)</a></p>
-
 </details>
+
+
+https://github.com/user-attachments/assets/f9ebef8e-c533-4b5c-b578-635d663a7fe0
+
 
 <details>
 <summary><strong>농가 등록·수정·삭제 및 입력값 검증</strong></summary>
@@ -520,7 +521,7 @@ PC에서는 좌측 메뉴와 넓은 대시보드를 사용하고, 태블릿에�
 <details>
 <summary><strong>반응형 웹 시연 영상 (27초)</strong></summary>
 
-<!-- VIDEO_EMBED_RESPONSIVE: feedbridge-responsive.mp4 파일 첨부 후 생성된 URL을 이 주석 아래에 단독 한 줄로 삽입 -->
+https://github.com/user-attachments/assets/5e00ebeb-f906-4c64-a431-bd5a2d704483
 
 <p align="center"><em>모바일 화면에서 메뉴와 콘텐츠 배치가 달라지는 모습을 시연합니다.</em></p>
 <p align="center"><a href="docs/video/feedbridge-responsive.mp4">시연 영상 파일 보기 (MP4)</a></p>
@@ -553,7 +554,7 @@ PC에서는 좌측 메뉴와 넓은 대시보드를 사용하고, 태블릿에�
 <details>
 <summary><strong>AI 예측 및 에이전트 시연 영상 (43초)</strong></summary>
 
-<!-- VIDEO_EMBED_AI: feedbridge-ai.mp4 파일 첨부 후 생성된 URL을 이 주석 아래에 단독 한 줄로 삽입 -->
+https://github.com/user-attachments/assets/c3d12082-b237-420c-ade0-846005fe86a6
 
 <p align="center"><em>소비량 예측 화면과 AI 공급 운영 에이전트의 업무 질의응답을 시연합니다.</em></p>
 <p align="center"><a href="docs/video/feedbridge-ai.mp4">시연 영상 파일 보기 (MP4)</a></p>
